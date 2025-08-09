@@ -1,0 +1,69 @@
+[gd_scene load_steps=11 format=3 uid="uid://ko5am6q5f1ga"]
+
+[ext_resource type="Texture2D" uid="uid://dkqxji8u5rief" path="res://assets/sprites/campo-roxo.png" id="1_gt13d"]
+[ext_resource type="Texture2D" uid="uid://ceoetr16y0s5q" path="res://assets/sprites/linha-meio.png" id="2_jbqtc"]
+[ext_resource type="PackedScene" uid="uid://d12kf78n4n728" path="res://jogador/jogador.tscn" id="3_c54gq"]
+[ext_resource type="PackedScene" uid="uid://dusgfw4nk7hq3" path="res://bola/bola.tscn" id="4_3h0wm"]
+[ext_resource type="PackedScene" uid="uid://pys32vuv7mrg" path="res://game_manager/game_manager.tscn" id="5_bmvpc"]
+[ext_resource type="PackedScene" uid="uid://cnxao2l6dpw3b" path="res://goleira/area_2d.tscn" id="6_5bnxn"]
+[ext_resource type="AudioStream" uid="uid://bmyqhoh6182ge" path="res://assets/sons/gol.wav" id="7_fks7x"]
+[ext_resource type="FontFile" uid="uid://vxbol3yuovce" path="res://assets/fonte/PublicPixel-z84yD.ttf" id="8_ahlwk"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ahlwk"]
+font = ExtResource("8_ahlwk")
+
+[sub_resource type="LabelSettings" id="LabelSettings_v2ar1"]
+font = ExtResource("8_ahlwk")
+
+[node name="main" type="Node2D"]
+
+[node name="campo" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+texture = ExtResource("1_gt13d")
+
+[node name="linhaMeio" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+scale = Vector2(0.5, 5.6)
+texture = ExtResource("2_jbqtc")
+
+[node name="jogador1" parent="." instance=ExtResource("3_c54gq")]
+position = Vector2(80, 360)
+
+[node name="jogador2" parent="." instance=ExtResource("3_c54gq")]
+position = Vector2(1200, 360)
+jogador1 = false
+
+[node name="bola" parent="." instance=ExtResource("4_3h0wm")]
+position = Vector2(-8, 0)
+
+[node name="GameManager" parent="." instance=ExtResource("5_bmvpc")]
+
+[node name="goleira1" parent="." instance=ExtResource("6_5bnxn")]
+position = Vector2(-40, 0)
+
+[node name="goleira2" parent="." instance=ExtResource("6_5bnxn")]
+position = Vector2(1312, 8)
+
+[node name="gol" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_fks7x")
+
+[node name="pontuacao_jogador1" type="Label" parent="."]
+offset_left = 536.0
+offset_top = 40.0
+offset_right = 576.0
+offset_bottom = 63.0
+text = "0"
+label_settings = SubResource("LabelSettings_ahlwk")
+
+[node name="pontuacao jogador2" type="Label" parent="."]
+offset_left = 704.0
+offset_top = 40.0
+offset_right = 744.0
+offset_bottom = 63.0
+text = "0"
+label_settings = SubResource("LabelSettings_v2ar1")
+
+[connection signal="area_entered" from="goleira1" to="GameManager" method="_on_goleira_1_area_entered"]
+[connection signal="body_entered" from="goleira1" to="GameManager" method="_on_goleira_1_body_entered"]
+[connection signal="area_entered" from="goleira2" to="GameManager" method="_on_goleira_2_area_entered"]
+[connection signal="body_entered" from="goleira2" to="GameManager" method="_on_goleira_2_body_entered"]

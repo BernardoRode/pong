@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://d12kf78n4n728"]
+
+[ext_resource type="Script" uid="uid://nmgpuf8d15gu" path="res://jogador/jogador.gd" id="1_5aga6"]
+[ext_resource type="Texture2D" uid="uid://cypril4jf0o18" path="res://assets/sprites/jogador.png" id="1_gw4iw"]
+[ext_resource type="AudioStream" uid="uid://ci76p5rt22580" path="res://assets/sons/colisao_jogador.wav" id="3_wq8wa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gw4iw"]
+size = Vector2(20, 130)
+
+[node name="jogador" type="StaticBody2D" groups=["jogadores"]]
+script = ExtResource("1_5aga6")
+jogador1 = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_gw4iw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_gw4iw")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_wq8wa")

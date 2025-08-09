@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://pys32vuv7mrg"]
+
+[ext_resource type="Script" uid="uid://ftcbk2s2fec2" path="res://game_manager.gd" id="1_ong7i"]
+
+[node name="GameManager" type="Node2D"]
+script = ExtResource("1_ong7i")

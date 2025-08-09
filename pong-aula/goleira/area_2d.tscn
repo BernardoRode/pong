@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://cnxao2l6dpw3b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nl2na"]
+size = Vector2(26, 840)
+
+[node name="goleira" type="Area2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(3, 380)
+shape = SubResource("RectangleShape2D_nl2na")
